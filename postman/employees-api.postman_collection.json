@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "Employees API - Northwind (OpenTelemetry Demo)",
+    "description": "Koleksi endpoint CRUD `employees` untuk project open-telemertry. Lihat docs/opentelemetry.md untuk dokumentasi lengkap.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "employee_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/healthz",
+          "host": ["{{base_url}}"],
+          "path": ["healthz"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Employees",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/employees",
+          "host": ["{{base_url}}"],
+          "path": ["employees"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Employee by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/employees/{{employee_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["employees", "{{employee_id}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Employee",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Pakai id hasil create untuk request Update/Delete berikutnya,",
+              "// supaya tidak bentrok dengan data seed Northwind yang punya FK (orders, dll).",
+              "const body = pm.response.json();",
+              "if (body && body.id) {",
+              "    pm.collectionVariables.set('employee_id', String(body.id));",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"Budi\",\n  \"last_name\": \"Santoso\",\n  \"email_address\": \"budi@example.com\",\n  \"job_title\": \"QA Engineer\",\n  \"business_phone\": \"(021)555-0100\",\n  \"city\": \"Jakarta\",\n  \"country_region\": \"Indonesia\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/employees",
+          "host": ["{{base_url}}"],
+          "path": ["employees"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Employee",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"Budi\",\n  \"last_name\": \"Santoso Updated\",\n  \"email_address\": \"budi@example.com\",\n  \"job_title\": \"Senior QA Engineer\",\n  \"city\": \"Bandung\",\n  \"country_region\": \"Indonesia\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/employees/{{employee_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["employees", "{{employee_id}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Employee",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/employees/{{employee_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["employees", "{{employee_id}}"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
